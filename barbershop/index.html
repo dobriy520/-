@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Барбершоп Sharp Cut</title>
-<meta name="claude:search" content="Сайт московского барбершопа «Sharp Cut»: меню, большой иллюстрированный первый экран с креслом и полосатым барберским столбом, прайс на стрижки и бритьё, карточки мастеров, адрес и часы работы, форма онлайн-записи. Тёмно-бордовый и кремовый цвета с латунным акцентом; плавное появление первого экрана, крутящийся барберский столб, щёлкающие ножницы, анимации при наведении. Лендинг, сайт-визитка парикмахерской.">
+<meta name="claude:search" content="Сайт московского барбершопа «Sharp Cut»: меню, большой иллюстрированный первый экран с креслом и полосатым барберским столбом, прайс на стрижки и бритьё, карточки мастеров, адрес и часы работы, форма онлайн-записи. Тёмно-бордовый и кремовый цвета с латунным акцентом; плавное появление первого экрана, падающие волосы, крутящийся барберский столб, щёлкающие ножницы, анимации при наведении. Лендинг, сайт-визитка парикмахерской.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -122,6 +122,21 @@ nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--brass);transform:scaleX(0);transition:transform .25s}
 nav a:hover::after{transform:scaleX(1)}
 
+
+/* ===== ПАДАЮЩИЕ ВОЛОСЫ ===== */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+#hair{position:absolute;inset:0;pointer-events:none;z-index:0}
+#hair svg{position:absolute;top:-40px;animation:fall var(--t) linear var(--d) infinite}
+/* волос падает вниз, покачиваясь влево-вправо и кружась */
+@keyframes fall{
+  0%{transform:translate(0,0) rotate(var(--r))}
+  25%{transform:translate(var(--dx),calc(var(--y)*.25)) rotate(calc(var(--r) + 60deg))}
+  50%{transform:translate(0,calc(var(--y)*.5)) rotate(calc(var(--r) + 140deg))}
+  75%{transform:translate(calc(var(--dx)*-1),calc(var(--y)*.75)) rotate(calc(var(--r) + 200deg))}
+  100%{transform:translate(0,var(--y)) rotate(calc(var(--r) + 280deg))}
+}
+
 /* Кто отключил анимации в системе — тому их не показываем */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -143,6 +158,7 @@ nav a:hover::after{transform:scaleX(1)}
 
 <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
 <section class="hero band" id="top">
+  <div id="hair" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h1>Мужские стрижки и бритьё на Патриарших</h1>
@@ -331,6 +347,26 @@ nav a:hover::after{transform:scaleX(1)}
     };
     requestAnimationFrame(step);
   }
+
+
+  // ===== ПАДАЮЩИЕ ВОЛОСЫ: создаём 28 волосков со случайными настройками =====
+  const colors = ["#1a0a06", "#2b140b", "#6b3f22", "#c9a06a", "#efe6d8"]; // чёрные, каштановые, светлые
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const hero = document.querySelector(".hero");
+  const hairBox = document.getElementById("hair");
+  const drawHair = () => {
+    const y = hero.offsetHeight + 80;                  // как далеко падать — высота первого экрана
+    hairBox.innerHTML = Array.from({length: 28}, () => {
+      const t = rnd(7, 14);                            // сколько секунд падает
+      const h = rnd(18, 36);                           // длина волоса
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      return `<svg viewBox="0 0 10 30" width="${h / 3}" height="${h}" style="left:${rnd(0, 100)}%;
+        --t:${t}s;--d:${-rnd(0, t)}s;--dx:${rnd(-40, 40)}px;--r:${rnd(0, 360)}deg;--y:${y}px">
+        <path d="M5 1 q4 7 0 14 q-4 7 0 14" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    }).join("");
+  };
+  drawHair();
+  addEventListener("resize", () => { clearTimeout(window.hairT); window.hairT = setTimeout(drawHair, 300); });
 
   // Отправка формы: пока без сервера — просто показываем подтверждение
   document.getElementById("form").addEventListener("submit", e => {
