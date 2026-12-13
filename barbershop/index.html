@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e1016">
 <title>Барбершоп Sharp Cut</title>
-<meta name="claude:search" content="Сайт московского барбершопа «Sharp Cut»: меню, большой иллюстрированный первый экран с креслом и полосатым барберским столбом, прайс на стрижки и бритьё, карточки мастеров, адрес и часы работы, форма онлайн-записи. Тёмно-бордовый и кремовый цвета с латунным акцентом; плавное появление первого экрана, падающие волосы, крутящийся барберский столб, щёлкающие ножницы, анимации при наведении. Лендинг, сайт-визитка парикмахерской.">
+<meta name="claude:search" content="Сайт московского барбершопа «Sharp Cut»: меню, большой иллюстрированный первый экран с креслом и полосатым барберским столбом, прайс на стрижки и бритьё, карточки мастеров, адрес и часы работы, форма онлайн-записи. Тёмно-бордовый и кремовый цвета с латунным акцентом; плавное появление первого экрана, падающие волосы, крутящийся барберский столб, щёлкающие ножницы, анимации при наведении и кнопка паузы анимаций. Лендинг, сайт-визитка парикмахерской.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -20,21 +21,27 @@
   --ink:light-dark(#22161a,#f3ebdf);  /* цвет текста */
   --soft:light-dark(#6d5a5e,#c9b8b4); /* второстепенный текст */
   --line:light-dark(#e0d3c2,#45262c);
+  /* плавность движений: быстрый старт, мягкая остановка */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-tap-highlight-color:transparent}
+a,button,input,select{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2{text-wrap:balance}
 h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;background:var(--brass);color:#2a1206;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
 a{color:inherit}
 img,svg{max-width:100%}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;
   background:var(--brass);color:#2a1206;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
-.btn:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 
 /* ===== МЕНЮ ===== */
@@ -53,7 +60,7 @@ nav a:hover{opacity:1;color:var(--brass)}
 .hero h1{font-size:clamp(40px,6.5vw,76px)}
 .hero p{font-size:19px;max-width:30em;opacity:.9;margin:20px 0 28px}
 .hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
-.hero .facts b{display:block;font:700 34px Oswald,sans-serif;color:var(--brass)}
+.hero .facts b{display:block;font:700 34px Oswald,sans-serif;color:var(--brass);font-variant-numeric:tabular-nums}
 .hero .facts span{font-size:14px;opacity:.8}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 
@@ -63,7 +70,7 @@ nav a:hover{opacity:1;color:var(--brass)}
 .row h3{font-size:22px;font-weight:500}
 .row small{display:block;color:var(--soft);font-size:14px}
 .row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-6px)}
-.row b{font:700 24px Oswald,sans-serif;white-space:nowrap;color:var(--wine)}
+.row b{font:700 24px Oswald,sans-serif;white-space:nowrap;color:var(--wine);font-variant-numeric:tabular-nums}
 :root[data-theme=dark] .row b{color:var(--brass)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .row b{color:var(--brass)}}
 
@@ -81,6 +88,7 @@ nav a:hover{opacity:1;color:var(--brass)}
 form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input::placeholder{color:var(--soft)}
 input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 #ok{display:none;background:var(--wine);color:#f3ebdf;border-radius:14px;padding:16px}
 .info dl{margin:0;display:grid;gap:18px}
@@ -92,42 +100,57 @@ footer{background:var(--wine2);color:#f3ebdf;padding:28px max(5vw,16px);font-siz
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.8}
 /* ===== АНИМАЦИИ ===== */
 /* @keyframes описывает движение: from — начало, to — конец */
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes pole{to{transform:translateY(-50px)}}            /* полоски столба бегут вверх */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}          /* картинка: не из нуля, а с 96% */
+@keyframes fade{from{opacity:0}}
+@keyframes pole{to{transform:translateY(-50px)}}              /* полоски столба бегут вверх */
 @keyframes snip{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}}
-@keyframes glow{50%{opacity:.35}}                            /* лампы мерцают */
+@keyframes glow{50%{opacity:.35}}                              /* лампы мерцают */
 @keyframes shine{0%,70%{transform:translateX(-140px)}100%{transform:translateX(160px)}} /* блик в зеркале */
-@keyframes pulse{0%{box-shadow:0 0 0 0 #d9a44199}100%{box-shadow:0 0 0 14px #d9a44100}}
+@keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.25,1.5)}}
 @keyframes chair{50%{transform:translateY(-4px)}}
 
-/* Первый экран появляется по очереди: у каждого элемента своя задержка */
-.hero h1,.hero p,.hero .btn,.hero .facts,.hero svg{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-.hero p{animation-delay:.15s}.hero .btn{animation-delay:.3s}.hero .facts{animation-delay:.45s}.hero svg{animation-delay:.2s}
+/* Первый экран появляется по очереди: короткие задержки, мягкая остановка */
+.hero h1,.hero p,.hero .btn,.hero .facts{animation:up .6s var(--ease-out) both}
+.hero p{animation-delay:60ms}.hero .btn{animation-delay:130ms}.hero .facts{animation-delay:200ms}
+.hero svg{animation:pop .7s var(--ease-out) 80ms both}
 
 #stripes{animation:pole 1.6s linear infinite}
 #scissors{animation:snip 3s ease-in-out infinite;transform-box:fill-box;transform-origin:15% 50%}
 #lamps circle{animation:glow 2.4s ease-in-out infinite}#lamps circle+circle{animation-delay:1.2s}
-#shine{animation:shine 5s ease-in-out infinite}
+#shine{animation:shine 5s var(--ease-in-out) infinite}
 #chair{animation:chair 4s ease-in-out infinite}
-header .btn{animation:pulse 1.8s ease-out infinite}
+/* кольцо вокруг кнопки «Записаться»: двигаем только transform и opacity — так плавно даже на слабом телефоне */
+header .btn{position:relative}
+header .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--brass);animation:ring 2.2s var(--ease-out) infinite;pointer-events:none}
 
-/* Наведение мышкой */
-.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px) scale(1.03)}
-.row{transition:background .25s,padding .25s}
-.row:hover{background:light-dark(#fffaf2,#2a151a);padding-inline:12px}
-.m{transition:transform .3s,background .3s}
-.m:hover{transform:translateY(-8px) rotate(-1deg);background:#ffffff1a}
-.m svg{transition:transform .4s}.m:hover svg{transform:scale(1.04)}
+/* Нажатие: кнопка чуть «вдавливается» — так она ощущается живой */
+.btn{transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+
+/* Наведение — только там, где есть мышь (на телефоне ховер «залипает») */
+.row{transition:background-color 200ms ease}
+.row h3{transition:transform 200ms var(--ease-out)}
+.m{transition:transform 250ms var(--ease-out),background-color 250ms ease}
+.m svg{transition:transform 250ms var(--ease-out)}
 nav a{position:relative}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--brass);transform:scaleX(0);transition:transform .25s}
-nav a:hover::after{transform:scaleX(1)}
-
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{background-color:#e6b456}
+  .row:hover{background-color:light-dark(#fffaf2,#2a151a)}
+  .row:hover h3{transform:translateX(6px)}
+  .m:hover{transform:translateY(-6px);background-color:#ffffff1a}
+  .m:hover svg{transform:scale(1.03)}
+  nav a:hover{opacity:1;color:var(--brass)}
+  nav a:hover::after{transform:scaleX(1)}
+}
 
 /* ===== ПАДАЮЩИЕ ВОЛОСЫ ===== */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
-#hair{position:absolute;inset:0;pointer-events:none;z-index:0}
-#hair svg{position:absolute;top:-40px;animation:fall var(--t) linear var(--d) infinite}
+#hair{position:absolute;inset:0;pointer-events:none;z-index:0;container-type:size}
+/* 100cqh — высота первого экрана: волос падает от верха до низа без расчётов в JS */
+#hair svg{position:absolute;top:-40px;--y:calc(100cqh + 80px);animation:fall var(--t) linear var(--d) infinite}
 /* волос падает вниз, покачиваясь влево-вправо и кружась */
 @keyframes fall{
   0%{transform:translate(0,0) rotate(var(--r))}
@@ -137,16 +160,31 @@ nav a:hover::after{transform:scaleX(1)}
   100%{transform:translate(0,var(--y)) rotate(calc(var(--r) + 280deg))}
 }
 
-/* Кто отключил анимации в системе — тому их не показываем */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Кнопка паузы: бесконечные анимации должно быть можно остановить */
+#still{position:absolute;right:max(5vw,16px);bottom:16px;z-index:2;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid #f3ebdf55;background:#00000033;color:#f3ebdf;font:600 14px Manrope,sans-serif;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 200ms ease}
+#still:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){#still:hover{background-color:#00000055}}
+.still #stripes,.still #scissors,.still #lamps circle,.still #shine,.still #chair,.still header .btn::after,.still #hair svg{animation-play-state:paused}
+
+/* Кто попросил меньше движения: оставляем только мягкое проявление, без полётов и бесконечных циклов */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.hero p,.hero .btn,.hero .facts,.hero svg{animation:fade .4s ease both}
+  #stripes,#scissors,#lamps circle,#shine,#chair,header .btn::after{animation:none}
+  #hair,#still{display:none}
+  .btn:active,#still:active{transform:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">К содержимому</a>
 
 <!-- ===== МЕНЮ ===== -->
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">SHARP <span>CUT</span></a>
+    <a class="logo" href="#top" translate="no">SHARP <span>CUT</span></a>
     <nav>
       <a href="#services">Услуги</a>
       <a href="#team">Мастера</a>
@@ -157,6 +195,7 @@ nav a:hover::after{transform:scaleX(1)}
 </header>
 
 <!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+<main id="main">
 <section class="hero band" id="top">
   <div id="hair" aria-hidden="true"></div>
   <div class="wrap">
@@ -224,6 +263,7 @@ nav a:hover::after{transform:scaleX(1)}
       </g>
     </svg>
   </div>
+  <button id="still" type="button" aria-pressed="false">Остановить анимацию</button>
 </section>
 
 <!-- ===== УСЛУГИ И ЦЕНЫ (список в скрипте внизу) ===== -->
@@ -249,19 +289,19 @@ nav a:hover::after{transform:scaleX(1)}
       <h2>Запись онлайн</h2>
       <form id="form">
         <div class="two">
-          <label>Имя<input id="name" required placeholder="Как к вам обращаться"></label>
-          <label>Телефон<input id="phone" type="tel" required placeholder="+7 900 000-00-00"></label>
+          <label>Имя<input id="name" name="name" autocomplete="name" required placeholder="Например, Иван…"></label>
+          <label>Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 900 000-00-00…"></label>
         </div>
         <div class="two">
-          <label>Услуга<select id="service"></select></label>
-          <label>Мастер<select id="master"><option>Любой свободный</option></select></label>
+          <label>Услуга<select id="service" name="service"></select></label>
+          <label>Мастер<select id="master" name="master"><option>Любой свободный</option></select></label>
         </div>
         <div class="two">
-          <label>Дата<input id="date" type="date" required></label>
-          <label>Время<select id="time"></select></label>
+          <label>Дата<input id="date" name="date" type="date" required></label>
+          <label>Время<select id="time" name="time"></select></label>
         </div>
-        <button class="btn" type="submit">Записаться</button>
-        <div id="ok" role="status"></div>
+        <button class="btn" id="send" type="submit">Записаться</button>
+        <div id="ok" role="status" aria-live="polite"></div>
       </form>
     </div>
 
@@ -277,10 +317,11 @@ nav a:hover::after{transform:scaleX(1)}
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>© Барбершоп «Sharp Cut», Москва</span>
+    <span>© Барбершоп «<span translate="no">Sharp Cut</span>», Москва</span>
     <a href="#top">Наверх ↑</a>
   </div>
 </footer>
@@ -302,7 +343,7 @@ nav a:hover::after{transform:scaleX(1)}
     ["Глеб", "Длинные стрижки и укладки", "#d9a441"],
   ];
 
-  const rub = n => n.toLocaleString("ru-RU") + " ₽";
+  const rub = n => new Intl.NumberFormat("ru-RU", {style: "currency", currency: "RUB", maximumFractionDigits: 0}).format(n);
 
   // Прайс-лист
   document.getElementById("price").innerHTML = services.map(([t, d, p]) =>
@@ -352,30 +393,38 @@ nav a:hover::after{transform:scaleX(1)}
   // ===== ПАДАЮЩИЕ ВОЛОСЫ: создаём 28 волосков со случайными настройками =====
   const colors = ["#1a0a06", "#2b140b", "#6b3f22", "#c9a06a", "#efe6d8"]; // чёрные, каштановые, светлые
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const hero = document.querySelector(".hero");
   const hairBox = document.getElementById("hair");
-  const drawHair = () => {
-    const y = hero.offsetHeight + 80;                  // как далеко падать — высота первого экрана
-    hairBox.innerHTML = Array.from({length: 28}, () => {
-      const t = rnd(7, 14);                            // сколько секунд падает
-      const h = rnd(18, 36);                           // длина волоса
-      const c = colors[Math.floor(Math.random() * colors.length)];
-      return `<svg viewBox="0 0 10 30" width="${h / 3}" height="${h}" style="left:${rnd(0, 100)}%;
-        --t:${t}s;--d:${-rnd(0, t)}s;--dx:${rnd(-40, 40)}px;--r:${rnd(0, 360)}deg;--y:${y}px">
-        <path d="M5 1 q4 7 0 14 q-4 7 0 14" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-    }).join("");
-  };
-  drawHair();
-  addEventListener("resize", () => { clearTimeout(window.hairT); window.hairT = setTimeout(drawHair, 300); });
+  hairBox.innerHTML = Array.from({length: 28}, () => {
+    const t = rnd(7, 14);                              // сколько секунд падает
+    const h = rnd(18, 36);                             // длина волоса
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    return `<svg viewBox="0 0 10 30" width="${h / 3}" height="${h}" style="left:${rnd(0, 100)}%;
+      --t:${t}s;--d:${-rnd(0, t)}s;--dx:${rnd(-40, 40)}px;--r:${rnd(0, 360)}deg">
+      <path d="M5 1 q4 7 0 14 q-4 7 0 14" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  }).join("");
+
+  // ===== КНОПКА ПАУЗЫ АНИМАЦИЙ =====
+  const still = document.getElementById("still");
+  still.addEventListener("click", () => {
+    const on = document.documentElement.classList.toggle("still");
+    still.setAttribute("aria-pressed", on);
+    still.textContent = on ? "Включить анимацию" : "Остановить анимацию";
+  });
 
   // Отправка формы: пока без сервера — просто показываем подтверждение
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value;
-    const [y, m, day] = v("date").split("-");
-    const ok = document.getElementById("ok");
-    ok.textContent = `${v("name")}, вы записаны на ${day}.${m} в ${v("time")}. Это демо: заявка никуда не отправляется — подключим отправку на следующем уроке.`;
-    ok.style.display = "block";
+    const [y, m, day] = v("date").split("-").map(Number);
+    // дата словами по-русски: «15 декабря, вторник»
+    const when = new Intl.DateTimeFormat("ru-RU", {day: "numeric", month: "long", weekday: "long"}).format(new Date(y, m - 1, day));
+    const ok = document.getElementById("ok"), send = document.getElementById("send");
+    send.disabled = true; send.textContent = "Отправляем…";
+    setTimeout(() => {
+      send.disabled = false; send.textContent = "Записаться";
+      ok.textContent = `${v("name").trim()}, вы записаны: ${when}, в ${v("time")}. Это демо: заявка никуда не отправляется — подключим отправку на следующем уроке.`;
+      ok.style.display = "block";
+    }, 600);
   });
 }
 </script>
