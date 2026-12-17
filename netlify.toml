@@ -1,0 +1,4 @@
+# Настройки Netlify: сайт студии лежит в папке studio, серверные функции — в netlify/functions
+[build]
+  publish = "studio"
+  functions = "netlify/functions"

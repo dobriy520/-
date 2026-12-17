@@ -271,6 +271,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <label>О бизнесе
         <textarea id="msg" name="msg" placeholder="Например: барбершоп в Казани, нужен сайт с записью…"></textarea>
       </label>
+      <!-- ловушка для спам-ботов: поле скрыто от людей -->
+      <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn" id="send" type="submit">Отправить заявку</button>
       <div id="ok" role="status" aria-live="polite"></div>
     </form>
@@ -334,11 +336,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     if (!okN) return name.focus();
     if (!okC) return contact.focus();
     send.disabled = true; send.textContent = "Отправляем…";
-    setTimeout(() => {
-      send.disabled = false; send.textContent = "Отправить заявку";
-      ok.textContent = `${name.value.trim()}, спасибо! Это демо: заявка пока никуда не отправляется.`;
-      ok.style.display = "block";
-    }, 600);
+    ok.style.display = "none";
+    const v = id => document.getElementById(id).value;
+    // Заявка уходит в серверную функцию Netlify, а она пересылает её в Telegram
+    fetch("/api/lead", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: v("name"), contact: v("contact"), kind: v("kind"), msg: v("msg"), website: v("website")}),
+    })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw 0; }))
+      .then(() => {
+        ok.textContent = `${name.value.trim()}, спасибо! Заявка у меня — отвечу в течение дня.`;
+        f.reset();
+      })
+      .catch(() => {
+        ok.textContent = "Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз через минуту.";
+      })
+      .finally(() => {
+        ok.style.display = "block";
+        send.disabled = false; send.textContent = "Отправить заявку";
+      });
   });
 
   // ===== 3D-СЦЕНА (Three.js) =====
