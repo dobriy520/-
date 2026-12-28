@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Для поисковиков: заголовок вкладки и описание в выдаче Яндекса и Google -->
+<title>Барбершоп «Бритва» в Москве — мужские стрижки без очереди</title>
+<meta name="description" content="Барбершоп «Бритва» в Москве: мужская стрижка от 1500 ₽, стрижка с бородой, детские стрижки. Опытные мастера, запись онлайн за минуту, без очереди. Ежедневно с 10:00 до 22:00.">
+<meta name="claude:search" content="Одностраничный сайт барбершопа «Бритва»: шапка с телефоном, первый экран с золотой опасной бритвой, прайс на три услуги, три мастера, форма онлайн-записи и подвал с адресом. Тёмный фон с золотым акцентом, минималистичный лендинг парикмахерской.">
+<meta name="theme-color" content="#0e0c0a">
+<!-- Превью ссылки в мессенджерах -->
+<meta property="og:title" content="Барбершоп «Бритва» — мужские стрижки без очереди">
+<meta property="og:description" content="Стрижка от 1500 ₽, запись онлайн за минуту. Москва, ежедневно 10:00–22:00.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== ЦВЕТА И ПЛАВНОСТЬ: меняй здесь ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0e0c0a;      /* фон — почти чёрный, тёплый */
+  --bg2:#17140f;     /* фон карточек */
+  --line:#2a251d;    /* тонкие линии */
+  --ink:#f2ede4;     /* текст */
+  --soft:#a59c8d;    /* второстепенный текст */
+  --gold:#d4a84b;    /* золотой акцент */
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:clamp(24px,4vw,44px)}
+a{color:inherit}
+a,button,input,select{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(56px,9vw,120px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.gold{color:var(--gold)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;
+  background:var(--gold);color:#1a1206;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform 160ms var(--ease),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn svg{transition:transform 200ms var(--ease)}
+
+/* ===== ШАПКА ===== */
+header{position:sticky;top:0;z-index:5;background:#0e0c0ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;padding:0 max(5vw,16px);max-width:none}
+.logo{font:700 20px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tel{margin-left:auto;text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;min-height:44px}
+.tel svg{color:var(--gold)}
+
+/* ===== ПЕРВЫЙ ЭКРАН ===== */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,76px)}
+.hero p{color:var(--soft);font-size:clamp(17px,1.6vw,20px);max-width:28em;margin:24px 0 36px}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.hero .meta b{display:block;color:var(--ink);font:500 22px Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.razor{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.razor{max-width:420px;margin:0 auto;order:-1}}
+
+/* ===== УСЛУГИ ===== */
+#services{border-top:1px solid var(--line)}
+.list{display:grid;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:clamp(20px,2.6vw,28px);font-weight:500}
+.svc p{grid-column:1;margin:0;color:var(--soft);font-size:15px}
+.svc b{grid-row:1/3;grid-column:2;align-self:center;font:500 clamp(22px,3vw,34px) Unbounded,sans-serif;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ===== МАСТЕРА ===== */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.m{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:12px 12px 22px;transition:transform 250ms var(--ease),border-color 250ms ease}
+.m svg{width:100%;height:auto;display:block;border-radius:12px;margin-bottom:18px}
+.m h3{font-size:22px;padding:0 10px}
+.m p{margin:6px 0 0;padding:0 10px;color:var(--soft);font-size:15px}
+/* на телефоне карточки мастеров компактные: портрет слева, текст справа */
+@media(max-width:600px){.m{display:grid;grid-template-columns:96px minmax(0,1fr);align-content:center;column-gap:14px;padding:10px}.m svg{grid-row:1/3;margin:0}.m h3{padding:0;align-self:end}.m p{padding:0;margin:2px 0 0;align-self:start}}
+
+/* ===== ФОРМА ===== */
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.book .lead{color:var(--soft);max-width:26em;margin:0}
+@media(max-width:800px){.book .wrap{grid-template-columns:1fr}}
+form{display:grid;gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px)}
+label{display:grid;gap:8px;font-size:14px;font-weight:700;color:var(--soft)}
+input,select{font:500 16px Manrope,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;
+  transition:border-color 200ms ease}
+input::placeholder{color:#6f675b}
+input:focus-visible,select:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #d4a84b33}
+input[aria-invalid=true]{border-color:#e0675a}
+.err{color:#f08a7e;font-size:13px;font-weight:500;min-height:0}
+.err:empty{display:none}
+form .btn{width:100%;margin-top:6px}
+#ok{display:none;border:1px solid var(--gold);border-radius:14px;padding:16px;color:var(--ink)}
+
+/* ===== ПОДВАЛ ===== */
+footer{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) max(5vw,16px) 32px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+footer dt{color:var(--soft);font-size:14px;margin-bottom:6px}
+footer dd{margin:0;font-weight:500}
+.note{max-width:1180px;margin:40px auto 0;color:#7a7164;font-size:13px}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes glint{0%,65%{transform:translateX(-120px)}100%{transform:translateX(420px)}}
+.hero h1,.hero p,.hero .btn,.hero .meta{animation:up .6s var(--ease) both}
+.hero p{animation-delay:60ms}.hero .btn{animation-delay:120ms}.hero .meta{animation-delay:190ms}
+.razor .line{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.6s var(--ease) both}  /* бритва «рисуется» линией */
+.razor #glint{animation:glint 6s ease-in-out 1.6s infinite}                                  /* блик по лезвию */
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{background-color:#e2b95c}
+  .btn:hover svg{transform:translateX(3px)}
+  .m:hover{transform:translateY(-6px);border-color:#d4a84b66}
+  .tel:hover{color:var(--gold)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.hero p,.hero .btn,.hero .meta{animation:none}
+  .razor .line,.razor #glint{animation:none}
+  .btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Бритва</a>
+    <a class="tel" href="tel:+74955550188">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      +7 495 555-01-88
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Мужские стрижки <span class="gold">без&nbsp;очереди</span></h1>
+      <p>Записывайтесь онлайн на удобное время — мастер ждёт вас минута в минуту. Стрижка, борода и укладка в центре Москвы.</p>
+      <a class="btn" href="#book">Записаться онлайн
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="meta">
+        <div><b>от 1 500 ₽</b>стрижка</div>
+        <div><b>45 мин</b>на визит</div>
+        <div><b>10–22</b>ежедневно</div>
+      </div>
+    </div>
+
+    <!-- Картинка: золотая опасная бритва, нарисованная линиями (SVG) -->
+    <svg class="razor" viewBox="0 0 480 420" role="img" aria-label="Золотая опасная бритва">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf82"/><stop offset="1" stop-color="#a87a26"/></linearGradient>
+        <clipPath id="bladeClip"><path d="M70 150 L330 70 Q360 64 366 92 L372 120 Q376 142 352 148 L92 214 Q70 218 64 196 Z"/></clipPath>
+      </defs>
+      <circle cx="250" cy="210" r="190" fill="#17140f"/>
+      <circle cx="250" cy="210" r="190" fill="none" stroke="#2a251d"/>
+      <!-- лезвие -->
+      <path d="M70 150 L330 70 Q360 64 366 92 L372 120 Q376 142 352 148 L92 214 Q70 218 64 196 Z" fill="#1f1b15"/>
+      <g clip-path="url(#bladeClip)"><rect id="glint" x="0" y="40" width="40" height="220" fill="#f2ede4" opacity=".14" transform="rotate(0)"/></g>
+      <path class="line" pathLength="1" d="M70 150 L330 70 Q360 64 366 92 L372 120 Q376 142 352 148 L92 214 Q70 218 64 196 Z" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <path class="line" pathLength="1" d="M80 170 L340 96" stroke="url(#g)" stroke-width="1.5" opacity=".6"/>
+      <!-- шарнир -->
+      <circle cx="356" cy="118" r="12" fill="#0e0c0a" stroke="url(#g)" stroke-width="3"/>
+      <circle cx="356" cy="118" r="3" fill="url(#g)"/>
+      <!-- рукоять -->
+      <path class="line" pathLength="1" d="M366 126 Q400 210 378 330 Q372 352 356 346 Q344 342 346 322 Q362 222 342 130" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <path d="M366 126 Q400 210 378 330 Q372 352 356 346 Q344 342 346 322 Q362 222 342 130 Z" fill="url(#g)" opacity=".12"/>
+      <!-- подпись на лезвии -->
+      <text x="140" y="160" fill="#d4a84b" font-family="Unbounded,sans-serif" font-size="18" letter-spacing="2" transform="rotate(-17 140 160)" opacity=".85">БРИТВА</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ ===== -->
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Услуги и цены</h2>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<!-- ===== МАСТЕРА ===== -->
+<section class="band" id="team" style="padding-top:0">
+  <div class="wrap">
+    <h2>Мастера</h2>
+    <div class="team" id="masters"></div>
+  </div>
+</section>
+
+<!-- ===== ЗАПИСЬ ===== -->
+<section class="band book" id="book" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <h2>Запись онлайн</h2>
+      <p class="lead">Оставьте имя и телефон — администратор перезвонит в течение 10 минут и подберёт удобное время.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Имя
+        <input id="name" name="name" autocomplete="given-name" placeholder="Например, Иван…" aria-describedby="nameErr">
+        <span class="err" id="nameErr"></span>
+      </label>
+      <label>Телефон
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00…" aria-describedby="phoneErr">
+        <span class="err" id="phoneErr"></span>
+      </label>
+      <label>Мастер
+        <select id="master" name="master"><option>Любой свободный</option></select>
+      </label>
+      <button class="btn" id="send" type="submit">Записаться онлайн</button>
+      <div id="ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top"><i aria-hidden="true"></i>Бритва</a></div>
+    <dl><dt>Адрес</dt><dd>Москва, ул. Покровка, 12<br>м. Китай-город</dd></dl>
+    <dl><dt>Часы работы</dt><dd>Ежедневно 10:00–22:00</dd></dl>
+    <dl><dt>Телефон</dt><dd><a href="tel:+74955550188">+7 495 555-01-88</a></dd></dl>
+  </div>
+  <p class="note">Адрес, телефон и мастера — пример для учебного проекта.</p>
+</footer>
+
+<script>
+{
+  // ===== ДАННЫЕ: меняй цены и мастеров здесь =====
+  const services = [
+    ["Стрижка", "Мытьё головы, стрижка, укладка", 1500],
+    ["Стрижка + борода", "Стрижка и моделирование бороды с горячим полотенцем", 2300],
+    ["Детская стрижка", "Для мальчиков до 12 лет", 1000],
+  ];
+  const masters = [
+    ["Даниил", "Фейды и короткие стрижки", 0],
+    ["Марат", "Бороды и бритьё опасной бритвой", 1],
+    ["Егор", "Классика и длинные стрижки", 2],
+  ];
+
+  const rub = n => new Intl.NumberFormat("ru-RU", {style: "currency", currency: "RUB", maximumFractionDigits: 0}).format(n);
+
+  document.getElementById("list").innerHTML = services.map(([t, d, p]) =>
+    `<div class="svc"><h3>${t}</h3><p>${d}</p><b>${rub(p)}</b></div>`).join("");
+
+  // Портреты мастеров: минималистичные силуэты, у каждого своя причёска
+  const hair = [
+    `<path d="M68 66 q32 -40 64 0 q-2 -26 -32 -28 q-30 2 -32 28z"/>`,
+    `<path d="M66 70 q34 -48 68 0 q-4 -32 -34 -32 q-30 0 -34 32z"/><path d="M72 84 q28 40 56 0 q0 32 -28 34 q-28 -2 -28 -34z"/>`,
+    `<path d="M64 80 q-4 -46 36 -46 q40 0 36 46 q-6 -26 -36 -30 q-30 4 -36 30z"/>`,
+  ];
+  const face = i => `<svg viewBox="0 0 200 170" aria-hidden="true">
+    <rect width="200" height="170" fill="#1f1b15"/>
+    <circle cx="100" cy="170" r="120" fill="none" stroke="#2a251d"/>
+    <path d="M38 170 q0 -50 62 -52 q62 2 62 52z" fill="#0e0c0a"/>
+    <circle cx="100" cy="76" r="32" fill="#c9b49a"/>
+    <g fill="#d4a84b">${hair[i]}</g></svg>`;
+  document.getElementById("masters").innerHTML = masters.map(([n, s, i]) =>
+    `<div class="m">${face(i)}<h3>${n}</h3><p>${s}</p></div>`).join("");
+  document.getElementById("master").innerHTML += masters.map(([n]) => `<option>${n}</option>`).join("");
+
+  // ===== ФОРМА: проверка полей и подтверждение =====
+  const form = document.getElementById("form"), ok = document.getElementById("ok"), send = document.getElementById("send");
+  const check = (el, errEl, bad, text) => {
+    el.setAttribute("aria-invalid", bad);
+    document.getElementById(errEl).textContent = bad ? text : "";
+    return !bad;
+  };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name"), phone = document.getElementById("phone");
+    const digits = phone.value.replace(/\D/g, "");
+    const okName = check(name, "nameErr", name.value.trim().length < 2, "Напишите, как к вам обращаться");
+    const okPhone = check(phone, "phoneErr", digits.length < 10, "Введите номер целиком, например +7 900 123-45-67");
+    if (!okName) return name.focus();
+    if (!okPhone) return phone.focus();
+    send.disabled = true; send.textContent = "Отправляем…";
+    setTimeout(() => {
+      send.disabled = false; send.textContent = "Записаться онлайн";
+      const m = document.getElementById("master").value;
+      ok.textContent = `${name.value.trim()}, заявка принята${m === "Любой свободный" ? "" : ` к мастеру ${m}`}. Это демо: заявка пока никуда не отправляется.`;
+      ok.style.display = "block";
+    }, 600);
+  });
+}
+</script>
+</body>
+</html>

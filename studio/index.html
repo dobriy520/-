@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия «Пиксель» — сайты с 3D и анимацией</title>
+<meta name="description" content="Делаю сайты для малого бизнеса с 3D-графикой и анимацией: лендинги, сайты-визитки, онлайн-запись. От идеи до публикации за неделю. Посмотрите работы и оставьте заявку.">
+<meta name="claude:search" content="Демо-сайт веб-студии «Пиксель»: первый экран с вращающимся хромированным 3D-узлом и парящими кристаллами, услуги с ценами, портфолио из двух сайтов барбершопов, шаги работы и форма заявки. Тёмный графит, хром и коралловый акцент, премиальный лендинг на Three.js.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Студия «Пиксель» — сайты с 3D и анимацией">
+<meta property="og:description" content="Лендинги и сайты-визитки с 3D для малого бизнеса. От идеи до публикации за неделю.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== ЦВЕТА И ПЛАВНОСТЬ ===== */
+:root{
+  color-scheme:dark;
+  --bg:#111214;      /* графит */
+  --bg2:#18191c;     /* карточки */
+  --line:#2a2c31;
+  --ink:#f1efec;
+  --soft:#9c9ea6;
+  --coral:#ff5a36;   /* акцент */
+  --ice:#9fd8ff;     /* второй цвет — холодный блик */
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:clamp(28px,4vw,52px)}
+a{color:inherit}
+a,button,input,select,textarea{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;
+  background:var(--coral);color:#fff;font:700 16px Onest,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform 160ms var(--ease),background-color 200ms ease}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:active{transform:scale(.97)}
+
+/* ===== МЕНЮ ===== */
+header{position:fixed;inset:0 0 auto;z-index:10;background:#111214cc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0f}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Unbounded,sans-serif;text-decoration:none}
+.logo svg{color:var(--coral)}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;color:var(--soft);padding:10px 0;transition:color 200ms ease}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto}}
+
+/* ===== ПЕРВЫЙ ЭКРАН С 3D ===== */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;width:100%}
+.hero h1{font-size:clamp(40px,6vw,82px)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--ink) 20%,var(--ice) 55%,var(--coral) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:30em;margin:26px 0 36px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1;width:100%;max-height:78svh}
+#gl{position:absolute;inset:-10%;width:120%;height:120%;display:block}
+/* запасной вариант, если 3D не загрузилось: светящийся шар */
+.stage.flat::before{content:"";position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0,#c9d3dc 12%,#5d636c 38%,#1b1c20 70%);box-shadow:0 0 120px #ff5a3640}
+.glow{position:absolute;width:60vmax;height:60vmax;right:-20vmax;top:-10vmax;border-radius:50%;
+  background:radial-gradient(circle,#ff5a361f,transparent 60%);pointer-events:none}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
+@media(max-width:860px){
+  .hero{padding-top:84px;min-height:auto;padding-bottom:56px}
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{order:-1;max-width:340px;margin:0 auto;max-height:none}
+  .hint{display:none}
+}
+
+/* ===== УСЛУГИ ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;
+  transition:transform 250ms var(--ease),border-color 250ms ease}
+.card .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#ffffff08;color:var(--coral)}
+.card h3{font-size:24px}
+.card p{margin:0;color:var(--soft)}
+.card .price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card .price b{font:700 26px Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#6f727a;margin-top:18px}
+
+/* ===== РАБОТЫ: карточки с 3D-наклоном ===== */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;perspective:1200px}
+.work{border-radius:26px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);text-decoration:none;display:block;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 400ms var(--ease);transform-style:preserve-3d}
+.work.live{transition:transform 120ms linear}
+.shot{aspect-ratio:16/10;position:relative;overflow:hidden}
+.work .txt{padding:22px 24px 26px}
+.work h3{font-size:22px}
+.work p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tags span{font-size:13px;padding:4px 12px;border-radius:999px;background:#ffffff0a;color:var(--soft)}
+/* мини-копии моих сайтов, нарисованные CSS */
+.m-britva{background:#0e0c0a;padding:8%}
+.m-britva i,.m-sharp i{display:block;border-radius:6px}
+.m-britva .t1{width:62%;height:14%;background:#f2ede4}.m-britva .t2{width:46%;height:14%;background:#d4a84b;margin-top:4%}
+.m-britva .b{width:30%;height:10%;background:#d4a84b;border-radius:99px!important;margin-top:9%}
+.m-britva .r{position:absolute;right:8%;top:18%;width:34%;aspect-ratio:1;border-radius:50%!important;border:2px solid #d4a84b;background:#17140f}
+.m-sharp{background:#5b1a21;padding:8%}
+.m-sharp .t1{width:58%;height:13%;background:#f3ebdf}.m-sharp .t2{width:40%;height:13%;background:#f3ebdf;margin-top:4%}
+.m-sharp .b{width:28%;height:10%;background:#d9a441;border-radius:99px!important;margin-top:9%}
+.m-sharp .p{position:absolute;right:12%;top:14%;width:9%;height:66%;border-radius:99px!important;
+  background:repeating-linear-gradient(-35deg,#fffaf0 0 8px,#c8202f 8px 16px,#fffaf0 16px 24px,#2e6f8e 24px 32px)}
+.next{display:grid;place-items:center;text-decoration:none;text-align:center;padding:40px 28px;border:1px dashed #ff5a3666;border-radius:26px;gap:14px}
+.next h3{font-size:24px}
+
+/* ===== КАК РАБОТАЮ: шаги ===== */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;padding-top:28px;border-top:2px solid var(--line)}
+.step::before{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--coral)}
+.step b{display:block;font:700 15px Unbounded,sans-serif;color:var(--coral);margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ===== ЗАЯВКА ===== */
+.form-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+@media(max-width:860px){.form-band .wrap{grid-template-columns:1fr}}
+form{display:grid;gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+label{display:grid;gap:8px;font-size:14px;font-weight:500;color:var(--soft)}
+input,select,textarea{font:500 16px Onest,sans-serif;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color 200ms ease}
+textarea{padding:14px 16px;min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#62656d}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px #ff5a3633}
+input[aria-invalid=true]{border-color:#ff7a6a}
+.err{color:#ff8b7d;font-size:13px}.err:empty{display:none}
+#ok{display:none;border:1px solid var(--coral);border-radius:14px;padding:16px}
+
+footer{border-top:1px solid var(--line);padding:36px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+
+/* ===== ПОЯВЛЕНИЕ И НАВЕДЕНИЕ ===== */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+.hero h1,.hero p,.hero .cta{animation:up .7s var(--ease) both}
+.hero p{animation-delay:70ms}.hero .cta{animation-delay:140ms}
+.stage{animation:fade 1.2s ease 100ms both}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{background-color:#ff6f4f}
+  .btn.ghost:hover{background-color:#ffffff0a}
+  nav a:hover{color:var(--ink)}
+  .card:hover{transform:translateY(-6px);border-color:#ff5a3655}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.hero p,.hero .cta,.stage{animation:fade .4s ease both}
+  .btn:active{transform:none}
+  .work{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" opacity=".45"/><rect x="3" y="13" width="8" height="8" rx="1.5" opacity=".45"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+      Пиксель
+    </a>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#steps">Как работаю</a>
+    </nav>
+    <a class="btn" href="#form">Обсудить проект</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+<section class="hero band">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Делаю сайты с <em>3D и&nbsp;анимацией</em></h1>
+      <p class="soft">Лендинги и сайты-визитки для малого бизнеса: барбершопы, кофейни, мастера. От идеи до публикации за неделю — с онлайн-записью и адаптацией под телефон.</p>
+      <div class="cta">
+        <a class="btn" href="#form">Обсудить проект
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#works">Смотреть работы</a>
+      </div>
+    </div>
+    <!-- 3D-сцена рисуется в canvas библиотекой Three.js -->
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-label="Вращающийся хромированный 3D-узел с парящими кристаллами" role="img"></canvas>
+    </div>
+  </div>
+  <div class="hint" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 14l7 7 7-7"/></svg>
+    Подвигайте мышкой — фигура следит за курсором
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ ===== -->
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Что я делаю</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ===== РАБОТЫ ===== -->
+<section class="band" id="works" style="padding-top:0">
+  <div class="wrap">
+    <h2>Работы</h2>
+    <div class="works">
+      <div class="work" tabindex="0">
+        <div class="shot m-britva" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="b"></i><i class="r"></i></div>
+        <div class="txt">
+          <h3>Барбершоп «Бритва»</h3>
+          <p>Минималистичный лендинг: золото на чёрном, анимация бритвы, онлайн-запись с проверкой полей.</p>
+          <div class="tags"><span>Лендинг</span><span>SVG-анимация</span><span>Форма записи</span></div>
+        </div>
+      </div>
+      <div class="work" tabindex="0">
+        <div class="shot m-sharp" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="b"></i><i class="p"></i></div>
+        <div class="txt">
+          <h3>Барбершоп Sharp Cut</h3>
+          <p>Классический стиль: бордо и латунь, крутящийся барберский столб, падающие волосы, прайс и мастера.</p>
+          <div class="tags"><span>Сайт-визитка</span><span>Анимации</span><span>Прайс</span></div>
+        </div>
+      </div>
+      <a class="next" href="#form">
+        <h3>Здесь может быть ваш сайт</h3>
+        <span class="soft">Расскажите о бизнесе — предложу идею бесплатно</span>
+        <span class="btn ghost">Оставить заявку</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАК РАБОТАЮ ===== -->
+<section class="band" id="steps" style="padding-top:0">
+  <div class="wrap">
+    <h2>Как я работаю</h2>
+    <div class="steps" id="stepList"></div>
+  </div>
+</section>
+
+<!-- ===== ЗАЯВКА ===== -->
+<section class="band form-band" id="form" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <h2>Обсудим ваш сайт</h2>
+      <p class="soft" style="margin:0;max-width:26em">Напишите пару слов о бизнесе. Отвечу в течение дня: предложу идею, сроки и цену.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label>Имя
+          <input id="name" name="name" autocomplete="given-name" placeholder="Например, Анна…" aria-describedby="nameErr">
+          <span class="err" id="nameErr"></span>
+        </label>
+        <label>Telegram или телефон
+          <input id="contact" name="contact" autocomplete="tel" placeholder="@username или +7 900…" aria-describedby="contactErr">
+          <span class="err" id="contactErr"></span>
+        </label>
+      </div>
+      <label>Что нужно
+        <select id="kind" name="kind"></select>
+      </label>
+      <label>О бизнесе
+        <textarea id="msg" name="msg" placeholder="Например: барбершоп в Казани, нужен сайт с записью…"></textarea>
+      </label>
+      <!-- ловушка для спам-ботов: поле скрыто от людей -->
+      <input name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn" id="send" type="submit">Отправить заявку</button>
+      <div id="ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Студия «Пиксель» — сайты с 3D и анимацией</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+  // ===== ДАННЫЕ =====
+  const icon = d => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${d}</svg>`;
+  const services = [
+    ["Лендинг", "Одна страница: кто вы, услуги и цены, мастера, запись онлайн. Идеально для салона или кофейни.", "10 000 ₽", "3–5 дней", '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>'],
+    ["Сайт с 3D", "Всё как в лендинге плюс 3D-сцена и анимации, которые запоминаются. Как первый экран этого сайта.", "30 000 ₽", "7–10 дней", '<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>'],
+    ["Доработка", "Новый раздел, анимация, форма заявки в Telegram или ускорение готового сайта.", "5 000 ₽", "1–2 дня", '<path d="M14 7l3 3M4 20l4-1L19 8a2 2 0 0 0-3-3L5 16z"/>'],
+  ];
+  const steps = [
+    ["Разговор", "Узнаю, чем вы занимаетесь и кто ваши клиенты. 20 минут в Telegram."],
+    ["Макет", "Показываю первый экран. Правим, пока не понравится."],
+    ["Сайт", "Собираю все разделы, анимации и форму записи, проверяю на телефоне."],
+    ["Публикация", "Выкладываю сайт по вашей ссылке и показываю, как менять цены."],
+  ];
+  document.getElementById("cards").innerHTML = services.map(([t, d, p, time, ic]) =>
+    `<div class="card"><div class="ico">${icon(ic)}</div><h3>${t}</h3><p>${d}</p>
+      <div class="price"><b>${p}</b><span class="soft">${time}</span></div></div>`).join("");
+  document.getElementById("stepList").innerHTML = steps.map(([t, d], i) =>
+    `<div class="step"><b>Шаг ${i + 1}</b><h3>${t}</h3><p>${d}</p></div>`).join("");
+  document.getElementById("kind").innerHTML = ["Лендинг", "Сайт с 3D", "Доработка готового сайта", "Пока не знаю"].map(o => `<option>${o}</option>`).join("");
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // ===== 3D-НАКЛОН КАРТОЧЕК РАБОТ (только с мышкой) =====
+  if (fine && !reduce) document.querySelectorAll(".work").forEach(w => {
+    w.addEventListener("pointermove", e => {
+      const r = w.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      w.classList.add("live");
+      w.style.setProperty("--ry", `${x * 10}deg`);
+      w.style.setProperty("--rx", `${-y * 10}deg`);
+    });
+    w.addEventListener("pointerleave", () => { w.classList.remove("live"); w.style.setProperty("--ry", "0deg"); w.style.setProperty("--rx", "0deg"); });
+  });
+
+  // ===== ФОРМА =====
+  const f = document.getElementById("f"), ok = document.getElementById("ok"), send = document.getElementById("send");
+  const mark = (el, errId, bad, text) => { el.setAttribute("aria-invalid", bad); document.getElementById(errId).textContent = bad ? text : ""; return !bad; };
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name"), contact = document.getElementById("contact");
+    const c = contact.value.trim();
+    const okN = mark(name, "nameErr", name.value.trim().length < 2, "Напишите, как к вам обращаться");
+    const okC = mark(contact, "contactErr", !(c.startsWith("@") && c.length > 3) && c.replace(/\D/g, "").length < 10, "Укажите @username в Telegram или номер целиком");
+    if (!okN) return name.focus();
+    if (!okC) return contact.focus();
+    send.disabled = true; send.textContent = "Отправляем…";
+    ok.style.display = "none";
+    const v = id => document.getElementById(id).value;
+    // Заявка уходит в серверную функцию Netlify, а она пересылает её в Telegram
+    fetch("/api/lead", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: v("name"), contact: v("contact"), kind: v("kind"), msg: v("msg"), website: v("website")}),
+    })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw 0; }))
+      .then(() => {
+        ok.textContent = `${name.value.trim()}, спасибо! Заявка у меня — отвечу в течение дня.`;
+        f.reset();
+      })
+      .catch(() => {
+        ok.textContent = "Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз через минуту.";
+      })
+      .finally(() => {
+        ok.style.display = "block";
+        send.disabled = false; send.textContent = "Отправить заявку";
+      });
+  });
+
+  // ===== 3D-СЦЕНА (Three.js) =====
+  // запускается после загрузки библиотеки; если что-то пошло не так — показываем запасной шар
+  window.startScene = () => {
+    const stage = document.getElementById("stage"), canvas = document.getElementById("gl");
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); }
+    catch (err) { stage.classList.add("flat"); return; }
+    const T = THREE;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(35, 1, .1, 100);
+    camera.position.set(0, 0, 8);
+
+    // «Студия» для отражений: светящиеся панели, которые хром отражает (как фотостудия с софтбоксами)
+    const env = new T.Scene();
+    env.add(new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.MeshBasicMaterial({color: 0x060607, side: T.BackSide})));
+    const panel = (c, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color: c, side: T.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+    panel(0xffffff, 14, 3, 0, 10, 4);     // белый софтбокс сверху
+    panel(0xff5a36, 6, 10, -11, 0, 2);    // коралловый слева
+    panel(0x9fd8ff, 6, 10, 11, 2, -2);    // голубой справа
+    panel(0xffffff, 4, 4, 4, -6, 10);     // блик спереди снизу
+    panel(0xffffff, 1.2, 16, 7, 0, 9);    // тонкие полосы света — дают «зеркальные» блики
+    panel(0xffffff, 1.2, 16, -7, 0, 9);
+    panel(0xff5a36, 16, 1.5, 0, -10, -3);
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(env, .04).texture;
+
+    // Главная фигура: хромированный узел
+    const small = innerWidth < 700;
+    const knot = new T.Mesh(
+      new T.TorusKnotGeometry(1.15, .36, small ? 160 : 260, small ? 24 : 36),
+      new T.MeshPhysicalMaterial({color: 0xffffff, metalness: 1, roughness: .07})
+    );
+    const group = new T.Group();
+    group.add(knot);
+    scene.add(group);
+
+    // Парящие кристаллы
+    const crystalMat = [
+      new T.MeshPhysicalMaterial({color: 0xff5a36, metalness: .35, roughness: .18, clearcoat: 1, flatShading: true}),
+      new T.MeshPhysicalMaterial({color: 0x9fd8ff, metalness: .6, roughness: .12, clearcoat: 1, flatShading: true}),
+      new T.MeshPhysicalMaterial({color: 0xf1efec, metalness: 1, roughness: .2, flatShading: true}),
+    ];
+    const crystals = [[-1.9, 1.4, .4, .3], [2, -1.4, .8, .26], [1.8, 1.7, -1, .2], [-1.6, -1.7, -.5, .22], [0, 2.3, -1.5, .16], [-2.1, -.2, -1.2, .14]]
+      .map(([x, y, z, s], i) => {
+        const m = new T.Mesh(new T.IcosahedronGeometry(s, 0), crystalMat[i % 3]);
+        m.position.set(x, y, z);
+        m.userData = {y, sp: .6 + i * .17, ph: i * 1.3};
+        group.add(m);
+        return m;
+      });
+
+    // Размер под контейнер
+    const ro = new ResizeObserver(() => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      if (reduce) renderer.render(scene, camera);   // без анимации рисуем один кадр
+    });
+    ro.observe(canvas);
+
+    // Мышь: фигура плавно «догоняет» курсор (как пружина)
+    const target = {x: 0, y: 0}, cur = {x: 0, y: 0};
+    addEventListener("pointermove", e => { target.x = e.clientX / innerWidth - .5; target.y = e.clientY / innerHeight - .5; });
+
+    // Рисуем, только когда сцена видна и вкладка открыта — бережём батарею
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(stage);
+
+    const clock = new T.Clock();
+    const frame = () => {
+      requestAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      const t = clock.getElapsedTime();
+      cur.x += (target.x - cur.x) * .05;
+      cur.y += (target.y - cur.y) * .05;
+      knot.rotation.x = t * .18;
+      knot.rotation.y = t * .26;
+      group.rotation.y = cur.x * .6;
+      group.rotation.x = cur.y * .4;
+      crystals.forEach(c => {
+        c.position.y = c.userData.y + Math.sin(t * c.userData.sp + c.userData.ph) * .15;
+        c.rotation.x = t * c.userData.sp;
+        c.rotation.z = t * c.userData.sp * .7;
+      });
+      renderer.render(scene, camera);
+    };
+    if (!reduce) frame();
+  };
+}
+</script>
+<!-- Библиотека 3D подключается последней, чтобы текст сайта появлялся сразу -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="startScene()" onerror="document.getElementById('stage').classList.add('flat')"></script>
+</body>
+</html>
